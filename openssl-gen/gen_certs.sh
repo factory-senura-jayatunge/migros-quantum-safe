@@ -1,23 +1,22 @@
 #!/bin/sh
-LONG_TERM_SIG=dilithium5
-END_USER_SIG=dilithium5
-
-PROV_ARGS="-provider-path /oqs-provider/_build/oqsprov -provider oqsprovider"
+set -eu
+LONG_TERM_SIG=ML-DSA-87
+END_USER_SIG=ML-DSA-65
 
 echo "The following providers are present:"
-openssl list -providers $PROV_ARGS
+openssl list -providers
 
 cd /
 # Create CA key and self-signed certificate
-openssl req -x509 -new -newkey $LONG_TERM_SIG -keyout caKey.pem -out caCert.pem --outform PEM -nodes -subj "/C=CH/O=Cyber/CN=Cyber Root CA" -days 3652 $PROV_ARGS
+openssl req -x509 -new -newkey $LONG_TERM_SIG -keyout caKey.pem -out caCert.pem --outform PEM -nodes -subj "/C=CH/O=Cyber/CN=Cyber Root CA" -days 3652
 
 # Create end user key and CSR
-openssl req -new -newkey $END_USER_SIG -keyout moonKey.pem -out moonCert.csr -nodes -subj "/emailAddress=moon@strongswan.org/C=CH/O=Cyber/CN=moon.strongswan.org" $PROV_ARGS
-openssl req -new -newkey $END_USER_SIG -keyout carolKey.pem -out carolCert.csr -nodes -subj "/emailAddress=carol@strongswan.org/C=CH/O=Cyber/CN=carol.strongswan.org" $PROV_ARGS
+openssl req -new -newkey $END_USER_SIG -keyout moonKey.pem -out moonCert.csr -nodes -subj "/emailAddress=moon@strongswan.org/C=CH/O=Cyber/CN=moon.strongswan.org"
+openssl req -new -newkey $END_USER_SIG -keyout carolKey.pem -out carolCert.csr -nodes -subj "/emailAddress=carol@strongswan.org/C=CH/O=Cyber/CN=carol.strongswan.org"
 
 # Sign CSR by CA
-openssl x509 -req -in moonCert.csr -out moonCert.pem -CA caCert.pem -CAkey caKey.pem --outform PEM -CAcreateserial -days 365 -extfile v3.ext $PROV_ARGS
-openssl x509 -req -in carolCert.csr -out carolCert.pem -CA caCert.pem -CAkey caKey.pem --outform PEM -CAcreateserial -days 365 -extfile v3.ext $PROV_ARGS
+openssl x509 -req -in moonCert.csr -out moonCert.pem -CA caCert.pem -CAkey caKey.pem --outform PEM -CAcreateserial -days 365 -extfile v3.ext
+openssl x509 -req -in carolCert.csr -out carolCert.pem -CA caCert.pem -CAkey caKey.pem --outform PEM -CAcreateserial -days 365 -extfile v3.ext
 
 echo "Generated all keys/certs"
 

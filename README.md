@@ -42,10 +42,8 @@ We employed the following software in one or more parts of this prototype:
 | Java 17                                                                                       | openjdk 17.0.2        | JWT Creator, JWT Verifier, JWT Client, CA |
 | Bouncy Castle:<br>  bcprov-jdk18on<br>  bcutil-jdk18on<br>  bcpkix-jdk18on<br>  bctls-jdk18on | org.bouncycastle 1.74 | JWT Creator, JWT Verifier, JWT Client, CA |
 | Json Library                                                                                  | org.json              | 20230618                                  | JWT Creator, JWT Verifier |
-| Strongswan                                                                                    | strongswan 6.0.0beta5 | StrongSwan Gateways                       |
-| liboqs                                                                                        | 0.8.0                 | StrongSwan Gateways, "openssl-gen"        |
-| openssl                                                                                       | 3.0.11+               | "openssl-gen"                             |
-| oqs-provider                                                                                  | 0.5.1                 | "openssl-gen"                             |
+| Strongswan                                                                                    | strongswan 6.2.0 (ml plugin) | StrongSwan Gateways                   |
+| openssl                                                                                       | 3.5.10 LTS            | "openssl-gen" (native ML-DSA)              |
 
 ## Outcome
 
@@ -57,7 +55,7 @@ We quickly summarize the final state of the prototype here and refer to further 
 * [IPsec](docs/RESULTS_IPsec.md) (secure if algorithms are):
   * Certificates are quantum-safe but not hybrid
     * Quantum-Safe algorithm could have classically exploitable flaw
-  * Key exchange is hybrid (X25519 + Kyber)
+  * Key exchange is hybrid (X25519 + ML-KEM-768)
     * Confidentiality of data is preserved
 * [TLS](docs/RESULTS_TLS.md) (preparation):
   * Certificates are hybrid & backwards-compatible but verification is only classical
