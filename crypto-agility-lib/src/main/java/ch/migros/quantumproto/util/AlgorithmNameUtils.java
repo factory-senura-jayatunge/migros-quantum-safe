@@ -9,6 +9,7 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.asn1.bc.BCObjectIdentifiers;
 import org.bouncycastle.asn1.misc.MiscObjectIdentifiers;
+import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
@@ -169,7 +170,9 @@ public class AlgorithmNameUtils {
         } else if (algorithmName.contains("FALCON")) {
             return "Falcon";
         } else if (algorithmName.contains("DILITHIUM")) {
-            return "DILITHIUM";
+            // Bouncy Castle 1.79+ resolves the signature name DILITHIUM5 to ML-DSA-87
+            // (FIPS 204), so the key must be an ML-DSA-87 key.
+            return "ML-DSA-87";
         } else {
             throw new UnsupportedOperationException(
                     "Key algorithm for the signature algorithm '" + algorithmName + "' is not defined");
@@ -196,9 +199,9 @@ public class AlgorithmNameUtils {
         } else if (sigAlgId.getAlgorithm().equals(BCObjectIdentifiers.falcon_1024)) {
             // FALCON-1024
             return new AlgorithmIdentifier(BCObjectIdentifiers.falcon_1024);
-        } else if (sigAlgId.getAlgorithm().equals(BCObjectIdentifiers.dilithium5)) {
-            // DILITHIUM5
-            return new AlgorithmIdentifier(BCObjectIdentifiers.dilithium5);
+        } else if (sigAlgId.getAlgorithm().equals(NISTObjectIdentifiers.id_ml_dsa_87)) {
+            // ML-DSA-87 (also what DILITHIUM5 resolves to); key and signature OIDs are equal
+            return new AlgorithmIdentifier(NISTObjectIdentifiers.id_ml_dsa_87);
         } else {
             throw new UnsupportedOperationException(
                     "Unkown signature algorithm identifier: " + sigAlgId.getAlgorithm());

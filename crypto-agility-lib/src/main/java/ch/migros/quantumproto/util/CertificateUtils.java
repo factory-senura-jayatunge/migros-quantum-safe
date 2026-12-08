@@ -99,8 +99,9 @@ public class CertificateUtils {
             ContentSigner signer = SignatureUtils.getContentSignerBuilder(sigAlg).build(keyPair.getPrivate());
             PKCS10CertificationRequestBuilder csrBuilder = new JcaPKCS10CertificationRequestBuilder(subject,
                     keyPair.getPublic()); 
-            // Add extensionRequests attribute
-            csrBuilder.addAttribute(PKCSObjectIdentifiers.pkcs_9_at_extensionRequest, extensions.generate());
+            // Bouncy Castle 1.79+ rejects generating an empty extension set
+            if (!extensions.isEmpty())
+                csrBuilder.addAttribute(PKCSObjectIdentifiers.pkcs_9_at_extensionRequest, extensions.generate());
             return csrBuilder.build(signer);
         }
     }

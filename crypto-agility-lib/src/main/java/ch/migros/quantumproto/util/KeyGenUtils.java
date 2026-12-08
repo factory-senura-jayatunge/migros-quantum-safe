@@ -14,8 +14,8 @@ import java.security.spec.RSAKeyGenParameterSpec;
 import org.bouncycastle.jcajce.CompositePrivateKey;
 import org.bouncycastle.jcajce.CompositePublicKey;
 import org.bouncycastle.jcajce.spec.CompositeAlgorithmSpec;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import org.bouncycastle.pqc.jcajce.spec.DilithiumParameterSpec;
 import org.bouncycastle.pqc.jcajce.spec.FalconParameterSpec;
 
 import ch.migros.quantumproto.hybrid.NestedAlgorithmSpec;
@@ -107,8 +107,8 @@ public class KeyGenUtils {
                 return new ECGenParameterSpec("secp256r1");
             case "Falcon":
                 return FalconParameterSpec.falcon_1024;
-            case "DILITHIUM":
-                return DilithiumParameterSpec.dilithium5;
+            case "ML-DSA-87":
+                return MLDSAParameterSpec.ml_dsa_87;
             default:
                 throw new UnsupportedOperationException(
                         "Key generation for the algorithm '" + algorithmName + "' is not defined");

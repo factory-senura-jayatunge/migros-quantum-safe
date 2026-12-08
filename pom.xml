@@ -22,25 +22,25 @@
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcprov-jdk18on</artifactId>
-      <version>1.74</version>
+      <version>1.81</version>
     </dependency>
     <!-- https://mvnrepository.com/artifact/org.bouncycastle/bcutil-jdk18on -->
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcutil-jdk18on</artifactId>
-      <version>1.74</version>
+      <version>1.81</version>
     </dependency>
     <!-- https://mvnrepository.com/artifact/org.bouncycastle/bcpkix-jdk18on -->
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcpkix-jdk18on</artifactId>
-      <version>1.74</version>
+      <version>1.81</version>
     </dependency>
     <!-- https://mvnrepository.com/artifact/org.bouncycastle/bctls-jdk18on -->
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bctls-jdk18on</artifactId>
-      <version>1.74</version>
+      <version>1.81</version>
     </dependency>
     <!-- https://mvnrepository.com/artifact/org.json/json -->
     <dependency>

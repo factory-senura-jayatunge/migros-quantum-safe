@@ -69,6 +69,10 @@ public class JWTCreatorApp {
 
     private static final String CONFIG_FILE_PATH = "/crypto_config.ini";
 
+    // Hybrid ML-KEM group first; classical groups remain for peers without it.
+    // An explicit -Djdk.tls.namedGroups=... on the command line takes precedence.
+    static final String TLS_NAMED_GROUPS = "X25519MLKEM768,x25519,secp256r1,secp384r1";
+
     static {
         // Load config file or resort to default
         Properties defaultProps = new Properties();
@@ -216,7 +220,11 @@ public class JWTCreatorApp {
             CertificateException, KeyStoreException, InvalidKeySpecException, UnrecoverableKeyException {
         HttpsServer server = HttpsServer.create(new InetSocketAddress(443), 0);
 
-        SSLContext sslContext = SSLContext.getInstance("TLSv1.2");
+        if (System.getProperty("jdk.tls.namedGroups") == null)
+            System.setProperty("jdk.tls.namedGroups", TLS_NAMED_GROUPS);
+
+        // BCJSSE "TLS" enables TLS 1.3 and TLS 1.2
+        SSLContext sslContext = SSLContext.getInstance("TLS", BouncyCastleJsseProvider.PROVIDER_NAME);
 
         // initialise the keystore
         KeyStore ks = KeyStore.getInstance("JKS");
