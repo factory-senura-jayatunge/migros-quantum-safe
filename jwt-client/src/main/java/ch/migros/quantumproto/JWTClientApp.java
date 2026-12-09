@@ -37,6 +37,10 @@ import com.sun.net.httpserver.HttpServer;
 public class JWTClientApp {
     private static X509CertificateHolder certRoot;
 
+    // Hybrid ML-KEM group first; classical groups remain for peers without it.
+    // An explicit -Djdk.tls.namedGroups=... on the command line takes precedence.
+    static final String TLS_NAMED_GROUPS = "X25519MLKEM768,x25519,secp256r1,secp384r1";
+
     public static void main(String[] args) {
         System.out.println("I am a JWT Client!");
 
@@ -175,7 +179,11 @@ class InteractionHandler implements HttpHandler {
             TrustManagerFactory tmf = TrustManagerFactory.getInstance("PKIX", BouncyCastleJsseProvider.PROVIDER_NAME);
             tmf.init(ks);
 
-            SSLContext sslContext = SSLContext.getInstance("TLSv1.2");
+            if (System.getProperty("jdk.tls.namedGroups") == null)
+                System.setProperty("jdk.tls.namedGroups", JWTClientApp.TLS_NAMED_GROUPS);
+
+            // BCJSSE "TLS" enables TLS 1.3 and TLS 1.2
+            SSLContext sslContext = SSLContext.getInstance("TLS", BouncyCastleJsseProvider.PROVIDER_NAME);
             sslContext.init(null, tmf.getTrustManagers(), new SecureRandom());
 
             // Connect to JWT Creator: HTTPS

@@ -40,7 +40,7 @@ We employed the following software in one or more parts of this prototype:
 | Component                                                                                     | Version               | Found in                                  |
 | --------------------------------------------------------------------------------------------- | --------------------- | ----------------------------------------- |
 | Java 17                                                                                       | openjdk 17.0.2        | JWT Creator, JWT Verifier, JWT Client, CA |
-| Bouncy Castle:<br>  bcprov-jdk18on<br>  bcutil-jdk18on<br>  bcpkix-jdk18on<br>  bctls-jdk18on | org.bouncycastle 1.74 | JWT Creator, JWT Verifier, JWT Client, CA |
+| Bouncy Castle:<br>  bcprov-jdk18on<br>  bcutil-jdk18on<br>  bcpkix-jdk18on<br>  bctls-jdk18on | org.bouncycastle 1.81 | JWT Creator, JWT Verifier, JWT Client, CA |
 | Json Library                                                                                  | org.json              | 20230618                                  | JWT Creator, JWT Verifier |
 | Strongswan                                                                                    | strongswan 6.2.0 (ml plugin) | StrongSwan Gateways                   |
 | openssl                                                                                       | 3.5.10 LTS            | "openssl-gen" (native ML-DSA)              |
