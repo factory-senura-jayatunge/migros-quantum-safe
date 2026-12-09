@@ -33,5 +33,5 @@ Our crypto-agility library handled the complexity centrally to ease the burden f
 
 ```java
 Library.signCert(certificate, "SHA256WITHRSA", keyPair); // classical
-Library.signCert(certificate, "SHA256WITHRSA>>>DILITHIUM5", keyPair); // hybrid nested
+Library.signCert(certificate, "SHA256WITHRSA>>>ML-DSA-65", keyPair); // hybrid nested
 ```
