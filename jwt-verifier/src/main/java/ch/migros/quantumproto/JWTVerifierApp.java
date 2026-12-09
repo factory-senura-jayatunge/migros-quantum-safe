@@ -1,5 +1,6 @@
 package ch.migros.quantumproto;
 
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -10,6 +11,9 @@ import java.nio.charset.StandardCharsets;
 import java.security.Security;
 import java.util.Base64;
 import java.util.Base64.Decoder;
+import java.util.HashSet;
+import java.util.Properties;
+import java.util.Set;
 
 import org.bouncycastle.asn1.misc.MiscObjectIdentifiers;
 import org.bouncycastle.cert.X509CertificateHolder;
@@ -33,6 +37,26 @@ import ch.migros.quantumproto.util.SignatureUtils;
  */
 public class JWTVerifierApp {
     private static X509CertificateHolder cert;
+    private static final String CONFIG_FILE_PATH = "/crypto_config.ini";
+    private static final Set<String> ALLOWED_JSON_IDS;
+
+    static {
+        Properties props = new Properties();
+        try (InputStream in = new FileInputStream(CONFIG_FILE_PATH)) {
+            props.load(in);
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not load verifier config", e);
+        }
+
+        Set<String> allowed = new HashSet<>();
+        for (String id : props.getProperty("ALLOWED_JSON_IDS", "").split(",")) {
+            if (!id.trim().isEmpty())
+                allowed.add(id.trim());
+        }
+        if (allowed.isEmpty())
+            throw new IllegalStateException("ALLOWED_JSON_IDS must contain at least one algorithm");
+        ALLOWED_JSON_IDS = Set.copyOf(allowed);
+    }
 
     public static void main(String[] args) {
         System.out.println("I am a JWT Verifier!");
@@ -72,7 +96,7 @@ public class JWTVerifierApp {
 
     private static void start_server() throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress(80), 0);
-        server.createContext("/jwt-verify/", new VerifyHandler(cert));
+        server.createContext("/jwt-verify/", new VerifyHandler(cert, ALLOWED_JSON_IDS));
         server.setExecutor(null); // creates a default executor
         server.start();
     }
@@ -107,9 +131,11 @@ public class JWTVerifierApp {
  */
 class VerifyHandler implements HttpHandler {
     private X509CertificateHolder rootCert;
+    private final Set<String> allowedJsonIds;
 
-    public VerifyHandler(X509CertificateHolder rootCert) {
+    public VerifyHandler(X509CertificateHolder rootCert, Set<String> allowedJsonIds) {
         this.rootCert = rootCert;
+        this.allowedJsonIds = Set.copyOf(allowedJsonIds);
     }
 
     public void handle(HttpExchange t) throws IOException {
@@ -156,12 +182,17 @@ class VerifyHandler implements HttpHandler {
             try {
                 assert jwtParts.length == 3;
                 header = new JSONObject(new String(dec.decode(jwtParts[0])));
+                Object jsonId = header.opt("alg");
+                if (!(jsonId instanceof String) || !allowedJsonIds.contains(jsonId)) {
+                    t.sendResponseHeaders(400, -1);
+                    return;
+                }
                 payload = new JSONObject(new String(dec.decode(jwtParts[1])));
                 tbs = jwtParts[0] + "." + jwtParts[1];
                 signature = dec.decode(jwtParts[2]);
 
                 // Determine claimed signature algorithm
-                sigAlg = JWTUtils.algToSigAlgName((String) header.get("alg"));
+                sigAlg = JWTUtils.algToSigAlgName((String) jsonId);
 
             } catch (IndexOutOfBoundsException e) {
                 System.out.println("Unable to parse JWT: " + e.getMessage());
