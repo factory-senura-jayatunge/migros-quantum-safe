@@ -163,7 +163,10 @@ public class AlgorithmNameUtils {
      *                                       of the supported schemes
      */
     public static String mapSigToKeyAlgorithmName(String algorithmName) {
-        if (algorithmName.contains("RSA")) {
+        if (algorithmName.equals("ML-DSA-44") || algorithmName.equals("ML-DSA-65")
+                || algorithmName.equals("ML-DSA-87")) {
+            return algorithmName;
+        } else if (algorithmName.contains("RSA")) {
             return "RSA";
         } else if (algorithmName.contains("ECDSA")) {
             return "EC";
@@ -199,6 +202,12 @@ public class AlgorithmNameUtils {
         } else if (sigAlgId.getAlgorithm().equals(BCObjectIdentifiers.falcon_1024)) {
             // FALCON-1024
             return new AlgorithmIdentifier(BCObjectIdentifiers.falcon_1024);
+        } else if (sigAlgId.getAlgorithm().equals(NISTObjectIdentifiers.id_ml_dsa_44)) {
+            // ML-DSA-44; key and signature OIDs are equal
+            return new AlgorithmIdentifier(NISTObjectIdentifiers.id_ml_dsa_44);
+        } else if (sigAlgId.getAlgorithm().equals(NISTObjectIdentifiers.id_ml_dsa_65)) {
+            // ML-DSA-65; key and signature OIDs are equal
+            return new AlgorithmIdentifier(NISTObjectIdentifiers.id_ml_dsa_65);
         } else if (sigAlgId.getAlgorithm().equals(NISTObjectIdentifiers.id_ml_dsa_87)) {
             // ML-DSA-87 (also what DILITHIUM5 resolves to); key and signature OIDs are equal
             return new AlgorithmIdentifier(NISTObjectIdentifiers.id_ml_dsa_87);

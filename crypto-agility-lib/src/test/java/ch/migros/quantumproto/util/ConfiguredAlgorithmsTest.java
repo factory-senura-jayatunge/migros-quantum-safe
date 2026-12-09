@@ -41,7 +41,7 @@ class ConfiguredAlgorithmsTest {
         Security.addProvider(new BouncyCastleProvider());
     }
 
-    private static X509CertificateHolder issue(String caSigAlg, KeyPair caKeys, X509CertificateHolder root,
+    static X509CertificateHolder issue(String caSigAlg, KeyPair caKeys, X509CertificateHolder root,
             String subjectSigAlg, KeyPair subjectKeys) throws Exception {
         PKCS10CertificationRequest csr = CertificateUtils.createCertificationRequest(subjectSigAlg, subjectKeys,
                 new X500Name("CN=subject"), null);
@@ -59,7 +59,7 @@ class ConfiguredAlgorithmsTest {
         return CertificateUtils.signCert(builder, caSigAlg, caKeys);
     }
 
-    private static X509CertificateHolder selfSigned(String sigAlg, KeyPair keys) throws Exception {
+    static X509CertificateHolder selfSigned(String sigAlg, KeyPair keys) throws Exception {
         X500Name name = new X500Name("CN=cert-auth");
         Date now = new Date();
         X509v3CertificateBuilder builder = HybridCertificateBuilder.createBuilder(name, BigInteger.ONE,

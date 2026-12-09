@@ -39,6 +39,11 @@ public class JWTUtils {
                 return "DILITHIUM5";
             case "FAL10":
                 return "FALCON-1024";
+            // JOSE names for ML-DSA (FIPS 204)
+            case "ML-DSA-44":
+            case "ML-DSA-65":
+            case "ML-DSA-87":
+                return alg;
             default:
                 throw new UnsupportedOperationException("Algorithm ID '" + alg + "' is not supported.");
         }

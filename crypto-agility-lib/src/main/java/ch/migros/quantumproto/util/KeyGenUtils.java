@@ -107,6 +107,10 @@ public class KeyGenUtils {
                 return new ECGenParameterSpec("secp256r1");
             case "Falcon":
                 return FalconParameterSpec.falcon_1024;
+            case "ML-DSA-44":
+                return MLDSAParameterSpec.ml_dsa_44;
+            case "ML-DSA-65":
+                return MLDSAParameterSpec.ml_dsa_65;
             case "ML-DSA-87":
                 return MLDSAParameterSpec.ml_dsa_87;
             default:
