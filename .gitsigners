@@ -1,0 +1,5 @@
+# Allowed SSH signers for commits and tags (ssh-keygen -Y allowed-signers format).
+# Synthetic demo identities.
+anna.keller@migros.example namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3Bz/1QjwU6GA2kZh/CiYxuBi3vAUY968RiH6X90qY/
+lukas.meier@migros.example namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINmKszl0pcJa0m8C/Afy1vnecdWBg4SflBIEpyF5bSsM
+release-bot@migros.example namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOSR8Lpsnfyk63WlPcY4I/ZeeAGj1/45/z6uVT7MYeqY
