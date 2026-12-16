@@ -1,0 +1,24 @@
+# Accepted post-quantum risks for the Migros Digital platform estate.
+# Owner of this file: team-security-pki. Each entry needs an owner, a ticket, an expiry,
+# the paths and algorithm families it covers, and who accepted it.
+risks:
+  - id: RA-001
+    title: Keyless Sigstore signing uses classical ECDSA P-256 certificates
+    owner: team-release-eng
+    ticket: PQ-3
+    accepted_by: CISO
+    accepted_on: 2026-09-14
+    expires: 2027-12-31
+    paths: [".github/workflows/estate-release.yml"]
+    families: [ECDSA]
+    rationale: Sigstore (Fulcio, Rekor) offers no post-quantum signing yet; keyless signing removes long-lived signing keys. Re-evaluate quarterly.
+  - id: RA-003
+    title: Storefront public certificate uses ECDSA P-256
+    owner: team-cloud-platform
+    ticket: PQ-4
+    accepted_by: Director of Platform Engineering
+    accepted_on: 2026-10-02
+    expires: 2027-06-30
+    paths: ["platform/terraform/aws/acm.tf"]
+    families: [ECDSA]
+    rationale: Public CAs and browsers do not support post-quantum certificates yet; leaf certificates are short-lived (ACM managed renewal).

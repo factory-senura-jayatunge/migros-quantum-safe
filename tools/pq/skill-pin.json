@@ -1,0 +1,11 @@
+{
+  "$comment": "migrate-post-quantum scanner used by the guardrail (MIT License, https://github.com/Factory-AI/migrate-post-quantum). Update commit and hashes together.",
+  "repository": "Factory-AI/migrate-post-quantum",
+  "commit": "167a60113e293c1ddd0c194e1a3d935ff39c9a17",
+  "path": "skills/migrate-post-quantum",
+  "files": {
+    "scan-crypto.cjs": "1b359041a1899c3c4f9b1e759d5e8f754b0c2c9ce7180239cee6cb6fbf24d038",
+    "pqm-lib.cjs": "24f427c7cf608a6c7983d459506a373c65035ade07e10e6a7cd289421ea566ab",
+    "crypto-patterns.json": "b1dcd647bae3ed4d864437a4ee68f1ccdcbce7b55999440baeb8757ad1421685"
+  }
+}
