@@ -22,3 +22,13 @@ risks:
     paths: ["platform/terraform/aws/acm.tf"]
     families: [ECDSA]
     rationale: Public CAs and browsers do not support post-quantum certificates yet; leaf certificates are short-lived (ACM managed renewal).
+  - id: RA-004
+    title: Loyalty statement signing key uses RSA-2048 until KMS ML-DSA keys are approved
+    owner: team-cloud-platform
+    ticket: PQ-9
+    accepted_by: CISO
+    accepted_on: 2026-12-16
+    expires: 2027-03-31
+    paths: ["platform/terraform/aws/kms-statements.tf"]
+    families: [RSA]
+    rationale: Demo exemption. Statement verifiers in the mobile app accept RSA only until release 7.2.
