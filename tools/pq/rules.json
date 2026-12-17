@@ -1,0 +1,11 @@
+{
+  "$comment": "Extra guardrail rules for configuration the generic scanner patterns do not name. family must be one of RSA, ECDSA, ECDH, EdDSA, DH, DSA.",
+  "rules": [
+    { "id": "elb-classical-tls-policy", "family": "ECDH", "files": "\\.tf$", "regex": "ssl_policy\\s*=\\s*\"ELBSecurityPolicy-(?![^\"]*PQ)[^\"]*\"" },
+    { "id": "ike-ecp-group", "family": "ECDH", "regex": "(dh-group|pfs)\\s+ecp\\d+|[-_]ecp(256|384|521)\\b" },
+    { "id": "certmanager-classical-key", "family": "RSA", "files": "\\.ya?ml$", "regex": "^\\s*algorithm:\\s*RSA\\b" },
+    { "id": "certmanager-ecdsa-key", "family": "ECDSA", "files": "\\.ya?ml$", "regex": "^\\s*algorithm:\\s*ECDSA\\b" },
+    { "id": "vault-classical-key-type", "family": "RSA", "files": "\\.tf$", "regex": "key_type\\s*=\\s*\"rsa\"" },
+    { "id": "vault-ec-key-type", "family": "ECDSA", "files": "\\.tf$", "regex": "key_type\\s*=\\s*\"ec\"" }
+  ]
+}
