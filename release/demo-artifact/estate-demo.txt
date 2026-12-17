@@ -1,0 +1,2 @@
+Migros Digital estate demo artifact.
+This file is synthetic. It contains no code, configuration or data from any real system.
