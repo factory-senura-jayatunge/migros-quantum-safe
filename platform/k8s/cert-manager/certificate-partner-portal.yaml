@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: partner-portal
+  namespace: partner-portal
+spec:
+  secretName: partner-portal-tls
+  duration: 2160h
+  renewBefore: 720h
+  dnsNames:
+    - partners.migros.example
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  issuerRef:
+    name: public-acme
+    kind: ClusterIssuer

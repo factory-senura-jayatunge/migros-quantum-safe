@@ -1,0 +1,16 @@
+# Review routing for the Migros Digital estate (estate/* branches).
+# Team ownership is recorded in OWNERS.yaml; GitHub reviewers are real accounts.
+*                                   @factory-senura-jayatunge
+
+# team-cloud-platform
+/platform/terraform/aws/            @factory-senura-jayatunge
+# team-runtime
+/platform/k8s/                      @factory-senura-jayatunge
+# team-security-pki (policy, exemptions and guardrail changes)
+/platform/vault/                    @factory-senura-jayatunge
+/pq/                                @factory-senura-jayatunge
+/tools/pq/                          @factory-senura-jayatunge
+# team-release-eng
+/release/                           @factory-senura-jayatunge
+/.gitsigners                        @factory-senura-jayatunge
+/.github/workflows/                 @factory-senura-jayatunge

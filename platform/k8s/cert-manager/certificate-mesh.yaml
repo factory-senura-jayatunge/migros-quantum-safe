@@ -1,0 +1,47 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: orders-mesh
+  namespace: storefront
+spec:
+  secretName: orders-mesh-tls
+  duration: 24h
+  renewBefore: 8h
+  commonName: orders.storefront.svc.cluster.local
+  dnsNames:
+    - orders.storefront.svc.cluster.local
+    - orders.mesh.migros.example
+  usages:
+    - server auth
+    - client auth
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: internal-mesh
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: loyalty-mesh
+  namespace: storefront
+spec:
+  secretName: loyalty-mesh-tls
+  duration: 24h
+  renewBefore: 8h
+  commonName: loyalty.storefront.svc.cluster.local
+  dnsNames:
+    - loyalty.storefront.svc.cluster.local
+    - loyalty.mesh.migros.example
+  usages:
+    - server auth
+    - client auth
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: internal-mesh
+    kind: ClusterIssuer
