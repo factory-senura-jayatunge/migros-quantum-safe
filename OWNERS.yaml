@@ -1,0 +1,41 @@
+# Component ownership for the Migros Digital estate.
+# Migros Digital is a synthetic demo organisation; teams and addresses are invented.
+# GitHub review routing for these paths is in .github/CODEOWNERS.
+organisation: Migros Digital
+tracker: TICKETS.md
+components:
+  - id: identity-services
+    description: JWT issuance and verification, certificate authority service, crypto-agility library, IPsec lab gateways
+    paths: [cert-auth/, crypto-agility-lib/, jwt-client/, jwt-creator/, jwt-verifier/, openssl-gen/, strongswan/, docker-compose.yaml, pom.xml]
+    team: team-identity-services
+    email: identity-services@migros.example
+    escalation: Head of Identity Engineering
+    label: comp/identity-services
+  - id: cloud-platform
+    description: AWS accounts, KMS keys, public certificates, load balancers, CI deploy roles
+    paths: [platform/terraform/aws/]
+    team: team-cloud-platform
+    email: cloud-platform@migros.example
+    escalation: Director of Platform Engineering
+    label: comp/cloud-platform
+  - id: runtime
+    description: Kubernetes clusters, cert-manager issuers and workload certificates
+    paths: [platform/k8s/]
+    team: team-runtime
+    email: runtime@migros.example
+    escalation: Director of Platform Engineering
+    label: comp/runtime
+  - id: security-pki
+    description: Vault PKI (internal root and issuing CAs), crypto policy, risk acceptances
+    paths: [platform/vault/, pq/, tools/pq/]
+    team: team-security-pki
+    email: security-pki@migros.example
+    escalation: CISO
+    label: comp/security-pki
+  - id: release-engineering
+    description: Container images, release artifacts and their signatures, commit and tag signing policy
+    paths: [release/, .github/workflows/estate-release.yml, .github/workflows/estate-deploy.yml, .gitsigners, docs/signing.md]
+    team: team-release-eng
+    email: release-eng@migros.example
+    escalation: Director of Developer Experience
+    label: comp/release-eng
