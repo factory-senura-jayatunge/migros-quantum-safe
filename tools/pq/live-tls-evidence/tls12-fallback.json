@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T19:30:40.557421+00:00",
+  "endpoint": "127.0.0.1:38395",
+  "server_name": "localhost",
+  "evidence_kind": "observation",
+  "observation_scope": "local_stand_in",
+  "deployed_system_observed": false,
+  "openssl_version": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+  "client_profile": "classic",
+  "configured_client_groups": [
+    "X25519",
+    "prime256v1",
+    "secp384r1",
+    "secp521r1"
+  ],
+  "hybrid_offered": false,
+  "hybrid_accepted": false,
+  "tls_version": "TLSv1.2",
+  "negotiated_group": "X25519",
+  "cipher": "ECDHE-ECDSA-AES128-GCM-SHA256",
+  "certificate_verified": true,
+  "certificate": {
+    "signature_algorithm": "ecdsa-with-SHA256",
+    "public_key_algorithm": "id-ecPublicKey",
+    "key_bits": 256,
+    "curve": "prime256v1",
+    "sha256_fingerprint": "69:8E:EE:5A:26:A5:97:9E:36:A4:FE:BA:B5:C1:80:00:2C:33:79:E3:0C:1B:0F:DA:6D:16:23:F3:36:A4:EB:9F"
+  },
+  "scenario": "tls12-fallback",
+  "source_policy": "ELBSecurityPolicy-TLS13-1-2-PQ-2025-09",
+  "source_config": "platform/terraform/aws/alb.tf",
+  "source_config_sha256": "9ae43632d85e5339674ab598cd71e9102b3fb7ec76bf6ed70fba0f690acb0620",
+  "mapping_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+}

@@ -1,0 +1,4 @@
+before: 127.0.0.1:48739 TLSv1.3 group=X25519 hybrid_offered=true hybrid_accepted=false cert=ecdsa-with-SHA256/prime256v1/256 verified=true scope=local_stand_in
+after: 127.0.0.1:38395 TLSv1.3 group=X25519MLKEM768 hybrid_offered=true hybrid_accepted=true cert=ecdsa-with-SHA256/prime256v1/256 verified=true scope=local_stand_in
+classic-fallback: 127.0.0.1:38395 TLSv1.3 group=X25519 hybrid_offered=false hybrid_accepted=false cert=ecdsa-with-SHA256/prime256v1/256 verified=true scope=local_stand_in
+tls12-fallback: 127.0.0.1:38395 TLSv1.2 group=X25519 hybrid_offered=false hybrid_accepted=false cert=ecdsa-with-SHA256/prime256v1/256 verified=true scope=local_stand_in
