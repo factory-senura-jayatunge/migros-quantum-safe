@@ -38,7 +38,7 @@ resource "aws_lb_listener" "storefront_https" {
   load_balancer_arn = aws_lb.storefront.arn
   port              = 443
   protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-PQ-2025-09"
   certificate_arn   = aws_acm_certificate.storefront.arn
 
   default_action {
