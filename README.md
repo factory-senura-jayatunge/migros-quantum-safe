@@ -100,6 +100,8 @@ See [Docker Desktop](https://docs.docker.com/desktop/) for installation instruct
 The following steps are also implemented as a VScode build task:
 
 * Run `mvn -B package  -DskipTests` to create the jar files
+  * Requires Maven 3.9.16 or a later 3.9.x release. `.mvn/maven.config` turns on Maven Resolver's trusted checksum verification: every dependency and plugin artifact must match the SHA-512 pinned in `.mvn/checksums/checksums.sha512`, and an unknown or altered artifact fails the build.
+  * When changing a dependency or plugin version, record new pins with `mvn -B clean package -Daether.artifactResolver.postProcessor.trustedChecksums.record=true` against an empty local repository (`-Dmaven.repo.local=<empty dir>`). Then check each new artifact's `.asc` signature against its publisher's key fingerprint before committing, and restore the provenance comments in the checksum file. Recording rewrites the file and drops the comments.
 * `docker compose up` starts containers. If everything goes well, your console should show:
 
 ```plain

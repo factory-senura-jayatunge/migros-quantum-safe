@@ -12,7 +12,9 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
-    <revision>1.0.0</revision>
+    <!-- SNAPSHOT keeps reactor modules, which are built from this checkout, out of trusted checksum verification;
+    the enforcer rules below keep external SNAPSHOT dependencies and plugins out of the build. -->
+    <revision>1.0.0-SNAPSHOT</revision>
   </properties>
 
   <packaging>pom</packaging>
@@ -51,6 +53,39 @@
   </dependencies>
 
   <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.6.2</version>
+        <executions>
+          <execution>
+            <id>trusted-checksum-preconditions</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>[3.9.16,4.0.0)</version>
+                </requireMavenVersion>
+                <requireReleaseDeps>
+                  <message>External SNAPSHOT dependencies bypass trusted checksum verification.</message>
+                  <excludes>
+                    <exclude>ch.migros.quantumproto:*</exclude>
+                  </excludes>
+                </requireReleaseDeps>
+                <requirePluginVersions>
+                  <message>Plugins must use pinned release versions so trusted checksums apply.</message>
+                  <banSnapshots>true</banSnapshots>
+                  <unCheckedPluginList>org.apache.maven.plugins:maven-install-plugin,org.apache.maven.plugins:maven-deploy-plugin,org.apache.maven.plugins:maven-site-plugin,org.apache.maven.plugins:maven-surefire-plugin</unCheckedPluginList>
+                </requirePluginVersions>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
     <pluginManagement>
       <!-- lock down plugins versions to avoid using Maven defaults (may be moved to
       parent pom) -->
